@@ -7,9 +7,8 @@ Native C++ Rainmeter plugin for connected Windows displays. It combines active W
 ## Downloads
 
 - [RMSKIN package](RainMonitorInfo.rmskin) includes the test skin, icons, and both plugin architectures.
-- [Release downloads](https://github.com/ikarus121969/RainMonitorInfo/releases/tag/v1.0.0) include the unsigned plugin-only Windows setup and both DLLs for manual installation.
+- [Release downloads](https://github.com/ikarus121969/RainMonitorInfo/releases/tag/v1.0.0) include both DLLs for manual installation.
 
-The plugin-only setup asks you to select your Rainmeter executable, detects its architecture, and installs the matching DLL. It supports the standard per-user settings directory and portable installations with a Rainmeter.ini beside Rainmeter.exe. Close Rainmeter before installing. Setup backs up an existing plugin DLL before replacing it.
 
 ## Build and installation
 
@@ -21,13 +20,13 @@ From the project directory, in PowerShell:
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Build.ps1
 ```
 
-Visual Studio 2022 is the default generator. Specify `-Generator 'Visual Studio 18 2026'` with CMake 4.2 or later for Visual Studio 2026. After building both DLLs, run `.\installer\Build-Installer.ps1` to build the plugin-only setup.
+Visual Studio 2022 is the default generator. Specify `-Generator 'Visual Studio 18 2026'` with CMake 4.2 or later for Visual Studio 2026.
 
 This builds both DLL architectures in Release mode, runs the core tests on each, copies the skin and DLLs into `dist`, and assembles `dist/RainMonitorInfo.rmskin`. The packaging script checks PE machine types and exports. The generated package still needs a practical test with Rainmeter SkinInstaller; Rainmeter's official Skin Packager is the fallback if it rejects the custom footer. Use `-SkipPackage` to build without packaging. The PowerShell script does not install anything or modify your Rainmeter installation.
 
 Manual installation: copy `dist/Skins/RainMonitorInfo` into your configured Rainmeter Skins directory and the correct `dist/Plugins/32bit/RainMonitorInfo.dll` or `dist/Plugins/64bit/RainMonitorInfo.dll` into Rainmeter's user Plugins directory (normally `%APPDATA%\Rainmeter\Plugins`). Unload Rainmeter before replacing a DLL already in use. Start Rainmeter, refresh the skin list, and load `RainMonitorInfo\Test.ini`.
 
-A GitHub Actions workflow (`.github/workflows/build.yml`) builds both architectures and uploads the DLLs, RMSKIN package, and setup as an artifact. Trigger it manually from Actions or by pushing to `main` or `master`.
+A GitHub Actions workflow (`.github/workflows/build.yml`) builds both architectures and uploads the DLLs and RMSKIN package as an artifact. Trigger it manually from Actions or by pushing to `main` or `master`.
 
 ## Quick start
 

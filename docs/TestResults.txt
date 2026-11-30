@@ -4,6 +4,5 @@ Release builds: x86 and x64, Visual Studio 2026, Windows SDK 10.0.28000.0.
 CTest: passed on Windows for both architectures.
 Rainmeter 5.0.0.5363 x64: loaded the DLL and ran the test skin's update action in a portable instance.
 RMSKIN: verified CRCs, footer, installer metadata, both DLLs and exports, test skin, and ten icons.
-Plugin-only setup: verified PE architecture selection, embedded DLL integrity, and new installation, replacement and backup on temporary paths for both payloads.
 
 Pending: 32-bit Rainmeter runtime, graphical installation flows, and further hardware coverage including HDR and monitor hot-plug.

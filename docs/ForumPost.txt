@@ -8,7 +8,6 @@ RainMonitorInfo is a native Rainmeter plugin that exposes information about acti
 
 [list]
 [*][url=https://github.com/ikarus121969/RainMonitorInfo/releases/download/v1.0.0/RainMonitorInfo.rmskin]RMSKIN package[/url] – includes the test skin, ten display icons and both plugin architectures.
-[*][url=https://github.com/ikarus121969/RainMonitorInfo/releases/download/v1.0.0/RainMonitorInfo-Setup.exe]Windows setup (.exe)[/url] – installs only the plugin DLL. Select your Rainmeter.exe and setup detects which DLL it needs.
 [*][url=https://github.com/ikarus121969/RainMonitorInfo/releases/download/v1.0.0/RainMonitorInfo-x86.dll]32-bit DLL[/url] and [url=https://github.com/ikarus121969/RainMonitorInfo/releases/download/v1.0.0/RainMonitorInfo-x64.dll]64-bit DLL[/url] – for manual installation.
 [*][url=https://github.com/ikarus121969/RainMonitorInfo]Source code and full list of measures[/url]
 [/list]
@@ -17,7 +16,6 @@ RainMonitorInfo is a native Rainmeter plugin that exposes information about acti
 
 Requires Windows 10 or later and Rainmeter 4.5 or later. To try the example, open the RMSKIN package in Rainmeter Skin Installer, then load [i]RainMonitorInfo\Test.ini[/i] from Manage Rainmeter if it does not open automatically.
 
-For plugin-only setup, close Rainmeter and launch [i]RainMonitorInfo-Setup.exe[/i]. Select your Rainmeter.exe. Setup displays the destination before copying the DLL and backs up an existing copy when replacing it. The EXE is unsigned. Standard per-user installations and portable installations with Rainmeter.ini beside Rainmeter.exe are supported.
 
 For manual installation, close Rainmeter, choose the DLL matching your Rainmeter build, rename it to [i]RainMonitorInfo.dll[/i], and place it in the Plugins folder under the Rainmeter settings directory (normally [i]%APPDATA%\Rainmeter\Plugins[/i]). Then start Rainmeter again.
 
