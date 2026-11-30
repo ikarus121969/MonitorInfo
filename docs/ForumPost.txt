@@ -1,0 +1,58 @@
+Subject: RainMonitorInfo 1.0.0 – Monitor information for Rainmeter
+
+Hi everyone,
+
+RainMonitorInfo is a native Rainmeter plugin that exposes information about active Windows displays. A skin can show the monitor name, current resolution, refresh rate and diagonal size, or use the display type to switch icons and layouts. Depending on the display and driver, the plugin can also report preferred resolution, scaling, connection type, HDR status and desktop position.
+
+[b]Downloads[/b]
+
+[list]
+[*][url=https://github.com/ikarus121969/RainMonitorInfo/releases/download/v1.0.0/RainMonitorInfo.rmskin]RMSKIN package[/url] – includes the test skin, ten display icons and both plugin architectures.
+[*][url=https://github.com/ikarus121969/RainMonitorInfo/releases/download/v1.0.0/RainMonitorInfo-Setup.exe]Windows setup (.exe)[/url] – installs only the plugin DLL. Select your Rainmeter.exe and setup detects which DLL it needs.
+[*][url=https://github.com/ikarus121969/RainMonitorInfo/releases/download/v1.0.0/RainMonitorInfo-x86.dll]32-bit DLL[/url] and [url=https://github.com/ikarus121969/RainMonitorInfo/releases/download/v1.0.0/RainMonitorInfo-x64.dll]64-bit DLL[/url] – for manual installation.
+[*][url=https://github.com/ikarus121969/RainMonitorInfo]Source code and full list of measures[/url]
+[/list]
+
+[b]Installation[/b]
+
+Requires Windows 10 or later and Rainmeter 4.5 or later. To try the example, open the RMSKIN package in Rainmeter Skin Installer, then load [i]RainMonitorInfo\Test.ini[/i] from Manage Rainmeter if it does not open automatically.
+
+For plugin-only setup, close Rainmeter and launch [i]RainMonitorInfo-Setup.exe[/i]. Select your Rainmeter.exe. Setup displays the destination before copying the DLL and backs up an existing copy when replacing it. The EXE is unsigned. Standard per-user installations and portable installations with Rainmeter.ini beside Rainmeter.exe are supported.
+
+For manual installation, close Rainmeter, choose the DLL matching your Rainmeter build, rename it to [i]RainMonitorInfo.dll[/i], and place it in the Plugins folder under the Rainmeter settings directory (normally [i]%APPDATA%\Rainmeter\Plugins[/i]). Then start Rainmeter again.
+
+[b]Use it in a skin[/b]
+
+[code]
+[MeasureDisplayType]
+Measure=Plugin
+Plugin=RainMonitorInfo
+Monitor=0
+InfoType=DisplayType
+
+[MeasureDiagonal]
+Measure=Plugin
+Plugin=RainMonitorInfo
+Monitor=0
+InfoType=DiagonalInch
+Decimals=1
+
+[MeterDisplayType]
+Meter=String
+MeasureName=MeasureDisplayType
+Text=%1
+
+[MeterDiagonal]
+Meter=String
+MeasureName=MeasureDiagonal
+Text=%1 inches
+Y=0R
+[/code]
+
+[code]Monitor=0[/code] selects the primary display and [code]Monitor=1[/code] selects the first active display in the plugin's list. [code]MonitorCount[/code] reports the number of active display targets. [code]DisplayType[/code] returns a readable name, and [code]DisplayTypeID[/code] returns the classification as a number from 0 to 9. Missing fields are returned as [i]Unknown[/i] for text or [i]-1[/i] for numbers, with [i]Unknown Display[/i] and ID [i]0[/i] for an unclassified display.
+
+[b]Testing and feedback[/b]
+
+The automated parser and classification tests passed on Windows x86 and x64. The test skin loaded and ran in Rainmeter 5.0 x64. Runtime testing with 32-bit Rainmeter and further hardware coverage for HDR and monitor hot-plug remain outstanding.
+
+If a value looks wrong, please include your Rainmeter version and architecture, Windows version, monitor model, connection type, and the affected InfoType. For a multi-monitor setup, please include whether the displays are extended or cloned.
