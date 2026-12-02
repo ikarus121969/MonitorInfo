@@ -1,14 +1,16 @@
-# RainMonitorInfo
+# MonitorInfo
 
 Native C++ Rainmeter plugin for connected Windows displays. It combines active Windows Display Configuration paths, monitor device registry EDID, selected DisplayID blocks, and Windows display APIs. No external process, WMI query, or PowerShell is used at runtime.
 
-**Version 1.0.0.** The automated parser and classification tests pass on Windows x86 and x64. Rainmeter 5.0 x64 loaded the plugin and ran the test skin's update action. An x86 Rainmeter runtime test and hardware tests for configurations such as HDR and monitor hot-plug remain outstanding.
+**Version 1.1.0.** The automated parser and classification tests pass on Windows x86 and x64. Rainmeter 5.0 x64 loaded the plugin and ran the test skin's update action. An x86 Rainmeter runtime test and hardware tests for configurations such as HDR and monitor hot-plug remain outstanding.
 
 ## Downloads
 
-- [RMSKIN package](RainMonitorInfo.rmskin) includes the test skin, icons, and both plugin architectures.
-- [Release downloads](https://github.com/ikarus121969/RainMonitorInfo/releases/tag/v1.0.0) include both DLLs for manual installation.
+- [RMSKIN package](MonitorInfo.rmskin) includes the test skin, icons, and both plugin architectures.
+- [Release downloads](https://github.com/ikarus121969/MonitorInfo/releases/tag/v1.1.0) include both DLLs for manual installation.
 
+
+To migrate an existing skin, change `Plugin=RainMonitorInfo` to `Plugin=MonitorInfo` and install the new package or matching DLL. Update any explicit paths to the example skin or its icons from `RainMonitorInfo\` to `MonitorInfo\`.
 
 ## Build and installation
 
@@ -22,9 +24,9 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Build.ps1
 
 Visual Studio 2022 is the default generator. Specify `-Generator 'Visual Studio 18 2026'` with CMake 4.2 or later for Visual Studio 2026.
 
-This builds both DLL architectures in Release mode, runs the core tests on each, copies the skin and DLLs into `dist`, and assembles `dist/RainMonitorInfo.rmskin`. The packaging script checks PE machine types and exports. The generated package still needs a practical test with Rainmeter SkinInstaller; Rainmeter's official Skin Packager is the fallback if it rejects the custom footer. Use `-SkipPackage` to build without packaging. The PowerShell script does not install anything or modify your Rainmeter installation.
+This builds both DLL architectures in Release mode, runs the core tests on each, copies the skin and DLLs into `dist`, and assembles `dist/MonitorInfo.rmskin`. The packaging script checks PE machine types and exports. The generated package still needs a practical test with Rainmeter SkinInstaller; Rainmeter's official Skin Packager is the fallback if it rejects the custom footer. Use `-SkipPackage` to build without packaging. The PowerShell script does not install anything or modify your Rainmeter installation.
 
-Manual installation: copy `dist/Skins/RainMonitorInfo` into your configured Rainmeter Skins directory and the correct `dist/Plugins/32bit/RainMonitorInfo.dll` or `dist/Plugins/64bit/RainMonitorInfo.dll` into Rainmeter's user Plugins directory (normally `%APPDATA%\Rainmeter\Plugins`). Unload Rainmeter before replacing a DLL already in use. Start Rainmeter, refresh the skin list, and load `RainMonitorInfo\Test.ini`.
+Manual installation: copy `dist/Skins/MonitorInfo` into your configured Rainmeter Skins directory and the correct `dist/Plugins/32bit/MonitorInfo.dll` or `dist/Plugins/64bit/MonitorInfo.dll` into Rainmeter's user Plugins directory (normally `%APPDATA%\Rainmeter\Plugins`). Unload Rainmeter before replacing a DLL already in use. Start Rainmeter, refresh the skin list, and load `MonitorInfo\Test.ini`.
 
 A GitHub Actions workflow (`.github/workflows/build.yml`) builds both architectures and uploads the DLLs and RMSKIN package as an artifact. Trigger it manually from Actions or by pushing to `main` or `master`.
 
@@ -33,18 +35,18 @@ A GitHub Actions workflow (`.github/workflows/build.yml`) builds both architectu
 ```ini
 [MeasureDisplay]
 Measure=Plugin
-Plugin=RainMonitorInfo
+Plugin=MonitorInfo
 
 [MeasureDiagonal]
 Measure=Plugin
-Plugin=RainMonitorInfo
+Plugin=MonitorInfo
 Monitor=0
 InfoType=DiagonalInch
 Decimals=1
 
 [MeasureIconID]
 Measure=Plugin
-Plugin=RainMonitorInfo
+Plugin=MonitorInfo
 Monitor=1
 InfoType=DisplayTypeID
 
@@ -150,7 +152,7 @@ Update=1000
 
 [MeasureType]
 Measure=Plugin
-Plugin=RainMonitorInfo
+Plugin=MonitorInfo
 Monitor=1
 UpdateDivider=5
 Disabled=0
@@ -167,7 +169,7 @@ Open the Rainmeter log. The Test skin displays every InfoType and has controls f
 ## Portable tests
 
 ```sh
-cmake -S . -B core-build -DRAINMONITORINFO_CORE_TESTS_ONLY=ON
+cmake -S . -B core-build -DMONITORINFO_CORE_TESTS_ONLY=ON
 cmake --build core-build
 ctest --test-dir core-build --output-on-failure
 ```

@@ -4,7 +4,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
-if (Test-Path 'dist/RainMonitorInfo.rmskin') { Remove-Item -LiteralPath 'dist/RainMonitorInfo.rmskin' -Force }
+if (Test-Path 'dist/MonitorInfo.rmskin') { Remove-Item -LiteralPath 'dist/MonitorInfo.rmskin' -Force }
 function Invoke-Checked([string]$Exe, [string[]]$Arguments) {
     & $Exe @Arguments
     if ($LASTEXITCODE -ne 0) { throw "$Exe failed with exit code $LASTEXITCODE" }
@@ -17,7 +17,7 @@ foreach ($arch in @('Win32','x64')) {
     Invoke-Checked ctest @('--test-dir',$build,'-C','Release','--output-on-failure')
     $target = "dist/Plugins/$label"
     New-Item -ItemType Directory -Force $target | Out-Null
-    Copy-Item "$build/Release/RainMonitorInfo.dll" "$target/RainMonitorInfo.dll" -Force
+    Copy-Item "$build/Release/MonitorInfo.dll" "$target/MonitorInfo.dll" -Force
 }
 Copy-Item Skins dist -Recurse -Force
 if (!$SkipPackage) {

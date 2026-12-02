@@ -1,36 +1,37 @@
-Subject: RainMonitorInfo 1.0.0 – Monitor information for Rainmeter
+Subject: MonitorInfo 1.1.0 – Monitor information for Rainmeter
 
 Hi everyone,
 
-RainMonitorInfo is a native Rainmeter plugin that exposes information about active Windows displays. A skin can show the monitor name, current resolution, refresh rate and diagonal size, or use the display type to switch icons and layouts. Depending on the display and driver, the plugin can also report preferred resolution, scaling, connection type, HDR status and desktop position.
+MonitorInfo is a native Rainmeter plugin that exposes information about active Windows displays. A skin can show the monitor name, current resolution, refresh rate and diagonal size, or use the display type to switch icons and layouts. Depending on the display and driver, the plugin can also report preferred resolution, scaling, connection type, HDR status and desktop position.
 
 [b]Downloads[/b]
 
 [list]
-[*][url=https://github.com/ikarus121969/RainMonitorInfo/releases/download/v1.0.0/RainMonitorInfo.rmskin]RMSKIN package[/url] – includes the test skin, ten display icons and both plugin architectures.
-[*][url=https://github.com/ikarus121969/RainMonitorInfo/releases/download/v1.0.0/RainMonitorInfo-x86.dll]32-bit DLL[/url] and [url=https://github.com/ikarus121969/RainMonitorInfo/releases/download/v1.0.0/RainMonitorInfo-x64.dll]64-bit DLL[/url] – for manual installation.
-[*][url=https://github.com/ikarus121969/RainMonitorInfo]Source code and full list of measures[/url]
+[*][url=https://github.com/ikarus121969/MonitorInfo/releases/download/v1.1.0/MonitorInfo.rmskin]RMSKIN package[/url] – includes the updated blue-and-red test skin, ten display icons and both plugin architectures.
+[*][url=https://github.com/ikarus121969/MonitorInfo/releases/download/v1.1.0/MonitorInfo-x86.dll]32-bit DLL[/url] and [url=https://github.com/ikarus121969/MonitorInfo/releases/download/v1.1.0/MonitorInfo-x64.dll]64-bit DLL[/url] – for manual installation.
+[*][url=https://github.com/ikarus121969/MonitorInfo]Source code and full list of measures[/url]
 [/list]
 
 [b]Installation[/b]
 
-Requires Windows 10 or later and Rainmeter 4.5 or later. To try the example, open the RMSKIN package in Rainmeter Skin Installer, then load [i]RainMonitorInfo\Test.ini[/i] from Manage Rainmeter if it does not open automatically.
+Requires Windows 10 or later and Rainmeter 4.5 or later. To try the example, open the RMSKIN package in Rainmeter Skin Installer, then load [i]MonitorInfo\Test.ini[/i] from Manage Rainmeter if it does not open automatically. The test skin uses the same colors as RainChassis: a blue title block and a red block that shows the selected monitor and its display type.
 
+For manual installation, close Rainmeter, choose the DLL matching your Rainmeter build, rename it to [i]MonitorInfo.dll[/i], and place it in the Plugins folder under the Rainmeter settings directory (normally [i]%APPDATA%\Rainmeter\Plugins[/i]). Then start Rainmeter again.
 
-For manual installation, close Rainmeter, choose the DLL matching your Rainmeter build, rename it to [i]RainMonitorInfo.dll[/i], and place it in the Plugins folder under the Rainmeter settings directory (normally [i]%APPDATA%\Rainmeter\Plugins[/i]). Then start Rainmeter again.
+If you used the previous release, change [code]Plugin=RainMonitorInfo[/code] to [code]Plugin=MonitorInfo[/code] in existing skins and update any explicit paths to the example skin or icons.
 
 [b]Use it in a skin[/b]
 
 [code]
 [MeasureDisplayType]
 Measure=Plugin
-Plugin=RainMonitorInfo
+Plugin=MonitorInfo
 Monitor=0
 InfoType=DisplayType
 
 [MeasureDiagonal]
 Measure=Plugin
-Plugin=RainMonitorInfo
+Plugin=MonitorInfo
 Monitor=0
 InfoType=DiagonalInch
 Decimals=1
@@ -51,6 +52,6 @@ Y=0R
 
 [b]Testing and feedback[/b]
 
-The automated parser and classification tests passed on Windows x86 and x64. The test skin loaded and ran in Rainmeter 5.0 x64. Runtime testing with 32-bit Rainmeter and further hardware coverage for HDR and monitor hot-plug remain outstanding.
+The automated parser and classification tests passed on Windows x86 and x64. Rainmeter 5.0 x64 loaded the updated test skin and ran its update action. Runtime testing with 32-bit Rainmeter and further hardware coverage for HDR and monitor hot-plug remain outstanding.
 
 If a value looks wrong, please include your Rainmeter version and architecture, Windows version, monitor model, connection type, and the affected InfoType. For a multi-monitor setup, please include whether the displays are extended or cloned.

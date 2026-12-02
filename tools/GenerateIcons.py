@@ -3,7 +3,7 @@ from pathlib import Path
 import cairosvg
 from PIL import Image, ImageDraw, ImageFont
 root=Path(__file__).resolve().parents[1]
-output=root/'Skins/RainMonitorInfo/@Resources/Icons'
+output=root/'Skins/MonitorInfo/@Resources/Icons'
 output.mkdir(parents=True,exist_ok=True)
 svgdir=root/'docs/IconSources';svgdir.mkdir(exist_ok=True)
 DEFS='''<defs>
