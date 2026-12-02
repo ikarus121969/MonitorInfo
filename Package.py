@@ -35,7 +35,8 @@ for arch,machine in [('32bit',0x14c),('64bit',0x8664)]:
         names.add(data[start:data.index(b'\0',start)].decode('ascii'))
     missing={'Initialize','Reload','Update','GetString','Finalize'}-names
     if missing: raise ValueError(f'Missing Rainmeter exports in {p}: {sorted(missing)}')
-metadata='[rmskin]\r\nName=MonitorInfo\r\nAuthor=MonitorInfo contributors\r\nVersion=1.1.0\r\nMinimumRainmeter=4.5.0\r\nMinimumWindows=10.0\r\nLoadType=Skin\r\nLoad=MonitorInfo\\Test.ini\r\n'
+version = (root / 'VERSION').read_text(encoding='ascii').strip()
+metadata=f'[rmskin]\r\nName=MonitorInfo\r\nAuthor=ikarus1969\r\nVersion={version}\r\nMinimumRainmeter=4.5.0\r\nMinimumWindows=10.0\r\nLoadType=Skin\r\nLoad=MonitorInfo\\Test.ini\r\n'
 out=dist/'MonitorInfo.rmskin'
 with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:
     z.writestr('RMSKIN.ini',metadata.encode('utf-16'))

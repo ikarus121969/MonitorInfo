@@ -1,4 +1,4 @@
-Subject: MonitorInfo 1.1.0 – Monitor information for Rainmeter
+Subject: MonitorInfo 1.1.1 – Monitor information for Rainmeter
 
 Hi everyone,
 
@@ -7,8 +7,8 @@ MonitorInfo is a native Rainmeter plugin that exposes information about active W
 [b]Downloads[/b]
 
 [list]
-[*][url=https://github.com/ikarus121969/MonitorInfo/releases/download/v1.1.0/MonitorInfo.rmskin]RMSKIN package[/url] – includes the updated blue-and-red test skin, ten display icons and both plugin architectures.
-[*][url=https://github.com/ikarus121969/MonitorInfo/releases/download/v1.1.0/MonitorInfo-x86.dll]32-bit DLL[/url] and [url=https://github.com/ikarus121969/MonitorInfo/releases/download/v1.1.0/MonitorInfo-x64.dll]64-bit DLL[/url] – for manual installation.
+[*][url=https://github.com/ikarus121969/MonitorInfo/releases/download/v1.1.1/MonitorInfo.rmskin]RMSKIN package[/url] – includes the updated blue-and-red test skin, ten display icons and both plugin architectures.
+[*][url=https://github.com/ikarus121969/MonitorInfo/releases/download/v1.1.1/MonitorInfo-x86.dll]32-bit DLL[/url] and [url=https://github.com/ikarus121969/MonitorInfo/releases/download/v1.1.1/MonitorInfo-x64.dll]64-bit DLL[/url] – for manual installation.
 [*][url=https://github.com/ikarus121969/MonitorInfo]Source code and full list of measures[/url]
 [/list]
 

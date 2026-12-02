@@ -2,12 +2,12 @@
 
 Native C++ Rainmeter plugin for connected Windows displays. It combines active Windows Display Configuration paths, monitor device registry EDID, selected DisplayID blocks, and Windows display APIs. No external process, WMI query, or PowerShell is used at runtime.
 
-**Version 1.1.0.** The automated parser and classification tests pass on Windows x86 and x64. Rainmeter 5.0 x64 loaded the plugin and ran the test skin's update action. An x86 Rainmeter runtime test and hardware tests for configurations such as HDR and monitor hot-plug remain outstanding.
+**Version 1.1.1.** The automated parser and classification tests pass on Windows x86 and x64. Rainmeter 5.0 x64 loaded the plugin and ran the test skin's update action. An x86 Rainmeter runtime test and hardware tests for configurations such as HDR and monitor hot-plug remain outstanding.
 
 ## Downloads
 
 - [RMSKIN package](MonitorInfo.rmskin) includes the test skin, icons, and both plugin architectures.
-- [Release downloads](https://github.com/ikarus121969/MonitorInfo/releases/tag/v1.1.0) include both DLLs for manual installation.
+- [Release downloads](https://github.com/ikarus121969/MonitorInfo/releases/tag/v1.1.1) include both DLLs for manual installation.
 
 
 To migrate an existing skin, change `Plugin=RainMonitorInfo` to `Plugin=MonitorInfo` and install the new package or matching DLL. Update any explicit paths to the example skin or its icons from `RainMonitorInfo\` to `MonitorInfo\`.
@@ -22,7 +22,7 @@ From the project directory, in PowerShell:
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Build.ps1
 ```
 
-Visual Studio 2022 is the default generator. Specify `-Generator 'Visual Studio 18 2026'` with CMake 4.2 or later for Visual Studio 2026.
+Set the release number in `VERSION` before building. It supplies the Windows DLL file and product versions and the RMSKIN package version. The Windows Copyright field uses the build year. Specify `-Generator 'Visual Studio 18 2026'` with CMake 4.2 or later for Visual Studio 2026.
 
 This builds both DLL architectures in Release mode, runs the core tests on each, copies the skin and DLLs into `dist`, and assembles `dist/MonitorInfo.rmskin`. The packaging script checks PE machine types and exports. The generated package still needs a practical test with Rainmeter SkinInstaller; Rainmeter's official Skin Packager is the fallback if it rejects the custom footer. Use `-SkipPackage` to build without packaging. The PowerShell script does not install anything or modify your Rainmeter installation.
 
